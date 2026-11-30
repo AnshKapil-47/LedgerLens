@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: ledgerlens-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: DEMO_SEED_ENABLED
+        value: "true"
+      - key: LEDGERLENS_STORAGE_MODE
+        value: database
+      - key: LEDGERLENS_MAX_FILE_SIZE_BYTES
+        value: "5242880"
+      - key: MAX_UPLOAD_FILE_SIZE
+        value: 5MB
+      - key: MAX_UPLOAD_REQUEST_SIZE
+        value: 6MB
+      - key: OCR_ENABLED
+        value: "false"
+      - key: AI_VISION_ENABLED
+        value: "false"
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: ledgerlens-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false

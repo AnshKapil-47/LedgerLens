@@ -1,0 +1,173 @@
+server:
+  address: ${SERVER_ADDRESS:0.0.0.0}
+  port: ${PORT:${SERVER_PORT:8000}}
+
+spring:
+  application:
+    name: ${APP_NAME:LedgerLens API}
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_FILE_SIZE:20MB}
+      max-request-size: ${MAX_UPLOAD_REQUEST_SIZE:22MB}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5999/ledgerlens}
+    username: ${DB_USERNAME:ledgerlens}
+    password: ${DB_PASSWORD:ledgerlens_dev_password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: LedgerLensHikariPool
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:10}
+      minimum-idle: ${DB_POOL_MIN_IDLE:2}
+      connection-timeout: 5000
+      initialization-fail-timeout: -1
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    connect-retries: ${FLYWAY_CONNECT_RETRIES:3}
+    connect-retries-interval: ${FLYWAY_CONNECT_RETRIES_INTERVAL:5}
+  # Spring AI native Google GenAI (Gemini Developer API). No call is made at startup; with no key an
+  # extraction attempt fails with AI_CREDENTIALS_MISSING. Gemini Flash models natively support multimodal images.
+  ai:
+    model:
+      chat: google-genai
+    retry:
+      # Keep Spring AI's RetryTemplate at 1 attempt so only the SDK's bounded HttpRetryOptions (app.ai.max-attempts) applies.
+      max-attempts: ${SPRING_AI_RETRY_MAX_ATTEMPTS:1}
+      on-client-errors: false
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY:}
+        chat:
+          model: ${GEMINI_MODEL:gemini-3.8-flash}
+  jpa:
+    database: postgresql
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        boot:
+          allow_jdbc_metadata_access: false
+
+app:
+  name: ${APP_NAME:LedgerLens API}
+  version: ${APP_VERSION:0.1.0}
+  environment: ${SPRING_PROFILES_ACTIVE:dev}
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  storage:
+    mode: ${LEDGERLENS_STORAGE_MODE:local}
+    base-dir: ${LEDGERLENS_STORAGE_DIR:./data/uploads}
+    max-file-size-bytes: ${LEDGERLENS_MAX_FILE_SIZE_BYTES:20971520}
+    max-page-count: ${LEDGERLENS_MAX_PAGE_COUNT:25}
+  pdf:
+    min-text-chars-per-page: ${PDF_MIN_TEXT_CHARS_PER_PAGE:40}
+    max-glyphs-per-document: ${PDF_MAX_GLYPHS_PER_DOCUMENT:400000}
+  ocr:
+    enabled: ${OCR_ENABLED:false}
+    tesseract-path: ${TESSERACT_PATH:tesseract}
+    tessdata-path: ${TESSDATA_PATH:}
+    language: ${OCR_LANGUAGE:eng}
+    timeout-seconds: ${OCR_TIMEOUT_SECONDS:30}
+    dpi: ${OCR_DPI:200}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    max-uploads-per-hour: ${DEMO_MAX_UPLOADS_PER_HOUR:15}
+    max-expensive-ops-per-hour: ${DEMO_MAX_EXPENSIVE_OPS_PER_HOUR:60}
+    window-seconds: ${DEMO_RATE_WINDOW_SECONDS:3600}
+    max-tracked-ips: ${DEMO_RATE_MAX_TRACKED_IPS:10000}
+  demo:
+    seed-enabled: ${DEMO_SEED_ENABLED:false}
+  dashboard:
+    timezone: ${DASHBOARD_TIMEZONE:UTC}
+    default-range-days: ${DASHBOARD_DEFAULT_RANGE_DAYS:30}
+    max-range-days: ${DASHBOARD_MAX_RANGE_DAYS:366}
+    max-page-size: ${DASHBOARD_MAX_PAGE_SIZE:100}
+  validation:
+    amount-tolerance: ${VALIDATION_AMOUNT_TOLERANCE:0.01}
+    po-amount-tolerance: ${VALIDATION_PO_AMOUNT_TOLERANCE:0.01}
+    tax-tolerance: ${VALIDATION_TAX_TOLERANCE:0.02}
+    monetary-scale: ${VALIDATION_MONETARY_SCALE:2}
+  ai:
+    max-input-length: ${AI_MAX_INPUT_LENGTH:40000}
+    json-mode: ${AI_JSON_MODE:true}
+    timeout: ${AI_TIMEOUT:45s}
+    max-attempts: ${AI_MAX_ATTEMPTS:2}
+    diagnostics: ${AI_DIAGNOSTICS:false}
+    vision:
+      enabled: ${AI_VISION_ENABLED:true}
+      render-dpi: ${AI_VISION_RENDER_DPI:150}
+      image-format: ${AI_VISION_IMAGE_FORMAT:png}
+      max-pixels-per-page: ${AI_VISION_MAX_PIXELS_PER_PAGE:20000000}
+      max-bytes-per-image: ${AI_VISION_MAX_BYTES_PER_IMAGE:4194304}
+      max-total-bytes: ${AI_VISION_MAX_TOTAL_BYTES:12582912}
+      max-pages: ${AI_VISION_MAX_PAGES:10}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.ledgerlens: ${LOG_LEVEL_APP:INFO}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    com.ledgerlens: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: WARN
+    com.ledgerlens: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: render
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:5}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:15000}
+  jpa:
+    show-sql: false
+
+app:
+  demo:
+    seed-enabled: ${DEMO_SEED_ENABLED:true}
+  storage:
+    mode: ${LEDGERLENS_STORAGE_MODE:database}
+    max-file-size-bytes: ${LEDGERLENS_MAX_FILE_SIZE_BYTES:5242880}
+  ocr:
+    enabled: false
+  ai:
+    vision:
+      enabled: false
+
+logging:
+  level:
+    root: WARN
+    com.ledgerlens: INFO

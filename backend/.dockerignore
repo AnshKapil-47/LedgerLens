@@ -1,0 +1,12 @@
+target/
+.env
+.env.*
+data/
+logs/
+*.log
+*.sql
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml

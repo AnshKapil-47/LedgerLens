@@ -1,0 +1,45 @@
+LEDGERLENS VIDEO DEMO KIT
+
+EXISTING MASTER DATA (based on your demo setup)
+Vendor: Northstar Office Supplies Ltd. (ACTIVE)
+PO-LL-2026-0081 and PO-LL-2026-0082 (ISSUED)
+Each PO:
+- Ergonomic Keyboard: 10 x USD 45.00 = USD 450.00
+- Wireless Mouse: 5 x USD 20.00 = USD 100.00
+- Subtotal USD 550.00; tax USD 44.00; total USD 594.00
+
+FILES
+01_Clean_Invoice_NS-2026-1045_PO-0081.pdf — clean invoice for PO-0081.
+02_Clean_Invoice_NS-2026-1046_PO-0082.pdf — clean invoice for PO-0082.
+03_Review_Case_NS-2026-1047_PO-0081.pdf — intentionally inconsistent totals; use to show exception/review.
+
+VIDEO FLOW (5–7 minutes)
+1. Open public demo URL and show Dashboard.
+2. Show Northstar vendor in Vendors.
+3. Show both issued POs in Purchase Orders.
+4. Upload invoice 01 and wait for extraction.
+5. Open invoice details. Check invoice number, vendor, PO, quantities, unit prices,
+   line subtotals, subtotal, tax and total. Do not proceed as if correct if values are missing.
+6. Run Matching. Show vendor, PO and line-item matches.
+7. Run Validation. Explain duplicate checks, vendor status, PO status, arithmetic,
+   line completeness and remaining PO amount.
+8. Upload invoice 03 and show the validation exception / human-review path.
+9. Optional: upload invoice 01 again to demonstrate duplicate-file detection.
+10. Return to Dashboard and show updated metrics.
+
+NARRATION
+"LedgerLens automates accounts-payable invoice processing. AI extracts candidate
+invoice data. Deterministic business rules match vendors and purchase orders, validate
+financial values, and determine whether an invoice can proceed or needs human review.
+The AI does not make the approval decision."
+
+IMPORTANT
+- Use a separate demo database, not development data.
+- Keep OpenRouter API keys and DB credentials in Replit server-side Secrets only.
+- Never show secrets, environment variables, or credentials in the recording.
+- The two clean invoices use identical line items and totals. Do not consume the same
+  PO twice; use one clean invoice for the primary demo.
+- If line-item amounts extract as zero/missing, stop and investigate; do not claim
+  line-item validation passed.
+- The review invoice is intentionally inconsistent and must not be approved.
+- Use digital PDFs for the demo. Do not claim scanned OCR works unless separately tested.
