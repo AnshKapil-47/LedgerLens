@@ -100,7 +100,7 @@ No `JWT_SECRET`, login credentials, or authentication secrets exist in either th
 
 - **Render Free Web Service** sleeps after 15 minutes of inactivity; the first request takes **30–60 seconds** to wake up.
 - **Render Free PostgreSQL** is capped at **1 GB** storage, 256 MB RAM, no automated backups/HA, **only 1 free database per workspace**, and **expires 30 days after creation**.
-- **512 MB RAM:** `backend/Dockerfile` configures `-XX:+UseSerialGC -Xms64m -Xmx192m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=176m -XX:ReservedCodeCacheSize=40m -XX:MaxDirectMemorySize=32m -Xss512k` to accommodate Spring Boot/JPA/Spring AI class metadata within Render's free memory limit.
+- **512 MB RAM:** `backend/Dockerfile` configures `-XX:+UseSerialGC -Xms64m -Xmx192m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=32m -Xss512k -Djava.security.egd=file:/dev/./urandom` to accommodate Spring Boot/JPA/Spring AI class metadata within Render's free memory limit (`EXPOSE 10000`, `PORT:10000`).
 - **No persistent disk / no worker service:** PDFs are stored in PostgreSQL (`LEDGERLENS_STORAGE_MODE=database`) and extraction runs asynchronously in-process (`@Async`), so PDF uploads survive service sleep/restart, though an instance restart mid-extraction leaves that single run `RUNNING`/`FAILED`.
 - **Google Gemini free tier (`GEMINI_MODEL`):** Subject to per-project RPM/TPM/RPD free-tier caps; transient `429`/`503` errors fail the processing run cleanly with `AI_RATE_LIMITED` or `AI_PROVIDER_ERROR` without auto-approving the invoice or falling back to paid providers.
 

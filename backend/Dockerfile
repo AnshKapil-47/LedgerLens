@@ -20,8 +20,8 @@ RUN chown -R appuser:appuser /app
 
 USER appuser
 
-# Tuned heap/metaspace/code-cache/direct limits (~440 MB ceiling) so Spring Data JPA + Spring AI fit safely inside Render Free's 512 MB RAM cap.
-ENV JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -Xms64m -Xmx192m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=176m -XX:ReservedCodeCacheSize=40m -XX:MaxDirectMemorySize=32m -Xss512k -Djava.security.egd=file:/dev/./urandom"
-EXPOSE 8000
+# Tuned for Render Free (512 MB RAM): caps heap, Metaspace, CodeCache, Direct memory, and stack safely under 512 MB.
+ENV JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -Xms64m -Xmx192m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=32m -Xss512k -Djava.security.egd=file:/dev/./urandom"
+EXPOSE 10000
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
