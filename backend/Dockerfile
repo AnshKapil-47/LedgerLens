@@ -20,7 +20,8 @@ RUN chown -R appuser:appuser /app
 
 USER appuser
 
-ENV JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -Xms128m -Xmx320m -XX:MaxMetaspaceSize=128m -Djava.security.egd=file:/dev/./urandom"
+# Conservative heap/metaspace/code-cache/stack limits so total RSS stays within Render Free's 512 MB RAM cap.
+ENV JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -Xms64m -Xmx256m -XX:MaxMetaspaceSize=96m -XX:ReservedCodeCacheSize=48m -Xss512k -Djava.security.egd=file:/dev/./urandom"
 EXPOSE 8000
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

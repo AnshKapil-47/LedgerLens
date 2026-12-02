@@ -12,7 +12,7 @@ spring:
       max-file-size: ${MAX_UPLOAD_FILE_SIZE:20MB}
       max-request-size: ${MAX_UPLOAD_REQUEST_SIZE:22MB}
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5999/ledgerlens}
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5999}/${DB_NAME:ledgerlens}?sslmode=${DB_SSL_MODE:prefer}}
     username: ${DB_USERNAME:ledgerlens}
     password: ${DB_PASSWORD:ledgerlens_dev_password}
     driver-class-name: org.postgresql.Driver
