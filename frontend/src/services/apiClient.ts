@@ -1,5 +1,11 @@
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") || "http://localhost:8000";
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/$/, "");
+if (!configuredApiBaseUrl && import.meta.env.PROD) {
+  throw new Error(
+    "VITE_API_BASE_URL is not configured for production build; refusing to fall back to localhost."
+  );
+}
+
+export const API_BASE_URL = configuredApiBaseUrl || "http://localhost:8000";
 
 export class ApiError extends Error {
   code?: string;
