@@ -1,3 +1,6 @@
+# ---------- Documentation & local phase reports ----------
+docs/
+
 # ---------- Secrets & environment (only *.example is tracked) ----------
 .env
 .env.*
