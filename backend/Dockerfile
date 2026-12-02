@@ -20,8 +20,8 @@ RUN chown -R appuser:appuser /app
 
 USER appuser
 
-# Conservative heap/metaspace/code-cache/stack limits so total RSS stays within Render Free's 512 MB RAM cap.
-ENV JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -Xms64m -Xmx256m -XX:MaxMetaspaceSize=96m -XX:ReservedCodeCacheSize=48m -Xss512k -Djava.security.egd=file:/dev/./urandom"
+# Tuned heap/metaspace/code-cache/direct limits (~440 MB ceiling) so Spring Data JPA + Spring AI fit safely inside Render Free's 512 MB RAM cap.
+ENV JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -Xms64m -Xmx192m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=176m -XX:ReservedCodeCacheSize=40m -XX:MaxDirectMemorySize=32m -Xss512k -Djava.security.egd=file:/dev/./urandom"
 EXPOSE 8000
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
