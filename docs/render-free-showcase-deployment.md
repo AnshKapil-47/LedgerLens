@@ -59,7 +59,7 @@ Optional rate-limit overrides (enabled by default in `application.yml`):
 - `DEMO_RATE_WINDOW_SECONDS=3600`
 
 ### Frontend (`ledgerlens-web`)
-- `VITE_API_BASE_URL` — wired automatically in `render.yaml` from `ledgerlens-api`'s `RENDER_EXTERNAL_URL` via `fromService`.
+- `VITE_API_BASE_URL` = `https://ledgerlens-api-orjf.onrender.com` (set in `render.yaml`; override if you recreate `ledgerlens-api` under a different URL)
 - `VITE_APP_NAME` = `LedgerLens` *(optional)*
 
 No `JWT_SECRET`, login credentials, or authentication secrets exist in either the backend or frontend configuration.
@@ -82,7 +82,7 @@ No `JWT_SECRET`, login credentials, or authentication secrets exist in either th
 
 ## H. CORS Configuration & Custom Domains
 
-`VITE_API_BASE_URL` on `ledgerlens-web` is automatically wired from `ledgerlens-api`'s `RENDER_EXTERNAL_URL`. Out of the box, the `render` profile and `render.yaml` allow `https://ledgerlens-web.onrender.com` and `https://*.onrender.com` (using Spring `allowedOriginPatterns`) without causing a circular Blueprint dependency.
+Out of the box, `render.yaml` points `ledgerlens-web`'s `VITE_API_BASE_URL` to `https://ledgerlens-api-orjf.onrender.com`, while the `render` profile on `ledgerlens-api` allows `https://ledgerlens-web.onrender.com` and `https://*.onrender.com` (using Spring `allowedOriginPatterns`).
 1. For stricter single-origin CORS after `ledgerlens-web` is provisioned, replace `CORS_ALLOWED_ORIGINS` on `ledgerlens-api` with the exact assigned URL (e.g., `https://ledgerlens-web.onrender.com`, no trailing slash).
 2. If you attach a custom domain to `ledgerlens-web`, append it (comma-separated, no trailing slash) to `CORS_ALLOWED_ORIGINS` on `ledgerlens-api`.
 
