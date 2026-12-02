@@ -49,7 +49,7 @@ services:
       - key: GEMINI_MODEL
         value: gemini-3.8-flash
       - key: CORS_ALLOWED_ORIGINS
-        sync: false
+        value: https://ledgerlens-web.onrender.com,https://*.onrender.com,http://localhost:5173,http://127.0.0.1:5173
       - key: GEMINI_API_KEY
         sync: false
 

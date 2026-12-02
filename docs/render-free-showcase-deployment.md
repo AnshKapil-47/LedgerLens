@@ -47,8 +47,10 @@ Pre-configured and automatically wired in `render.yaml`:
 - `GEMINI_MODEL=gemini-3.8-flash`
 
 Set manually in Render Dashboard (`sync: false`):
-- `CORS_ALLOWED_ORIGINS` = `https://<your-render-static-site>.onrender.com`
 - `GEMINI_API_KEY` = `<your-google-ai-studio-gemini-api-key>`
+
+Configured with sensible defaults in `render.yaml` (can be tightened in the Render Dashboard after provisioning):
+- `CORS_ALLOWED_ORIGINS` = `https://ledgerlens-web.onrender.com,https://*.onrender.com,http://localhost:5173,http://127.0.0.1:5173`
 
 Optional rate-limit overrides (enabled by default in `application.yml`):
 - `RATE_LIMIT_ENABLED=true`
@@ -78,11 +80,11 @@ No `JWT_SECRET`, login credentials, or authentication secrets exist in either th
 
 ---
 
-## H. Configuring CORS After First Provision
+## H. CORS Configuration & Custom Domains
 
-`VITE_API_BASE_URL` on `ledgerlens-web` is automatically wired from `ledgerlens-api`'s `RENDER_EXTERNAL_URL`. To allow browser requests without creating a circular Blueprint dependency:
-1. After Render creates `ledgerlens-web`, copy its `https://<your-ledgerlens-web>.onrender.com` URL.
-2. Set `CORS_ALLOWED_ORIGINS` on `ledgerlens-api` to that exact URL (no trailing slash).
+`VITE_API_BASE_URL` on `ledgerlens-web` is automatically wired from `ledgerlens-api`'s `RENDER_EXTERNAL_URL`. Out of the box, the `render` profile and `render.yaml` allow `https://ledgerlens-web.onrender.com` and `https://*.onrender.com` (using Spring `allowedOriginPatterns`) without causing a circular Blueprint dependency.
+1. For stricter single-origin CORS after `ledgerlens-web` is provisioned, replace `CORS_ALLOWED_ORIGINS` on `ledgerlens-api` with the exact assigned URL (e.g., `https://ledgerlens-web.onrender.com`, no trailing slash).
+2. If you attach a custom domain to `ledgerlens-web`, append it (comma-separated, no trailing slash) to `CORS_ALLOWED_ORIGINS` on `ledgerlens-api`.
 
 ---
 

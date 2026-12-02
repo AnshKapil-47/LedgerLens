@@ -6,10 +6,17 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "app")
 public class AppProperties {
 
+    public static final List<String> DEFAULT_CORS_ALLOWED_ORIGINS = List.of(
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "https://ledgerlens-web.onrender.com",
+            "https://*.onrender.com"
+    );
+
     private String name = "LedgerLens API";
     private String version = "0.1.0";
     private String environment = "dev";
-    private List<String> corsAllowedOrigins = List.of("http://localhost:5173", "http://127.0.0.1:5173");
+    private List<String> corsAllowedOrigins = DEFAULT_CORS_ALLOWED_ORIGINS;
 
     public String getName() {
         return name;
@@ -40,6 +47,6 @@ public class AppProperties {
     }
 
     public void setCorsAllowedOrigins(List<String> corsAllowedOrigins) {
-        this.corsAllowedOrigins = corsAllowedOrigins;
+        this.corsAllowedOrigins = corsAllowedOrigins == null ? List.of() : corsAllowedOrigins;
     }
 }
